@@ -16,8 +16,8 @@ class TimeSlot {
     }
 
     // getters
-    public getDate(){ return date; }
-    public getStartTime() { return startTime; }
+    public LocalDate getDate(){ return date; }
+    public LocalTime getStartTime() { return startTime; }
 
     // for comparing 2 time slots to avoid double booking
     @Override
