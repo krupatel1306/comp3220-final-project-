@@ -33,7 +33,7 @@ public class PatientController {
         doctorBox.setPromptText("Choose a doctor");
         doctorBox.setConverter(new StringConverter<>() {
             @Override public String toString(Doctor d) {
-                return d == null ? "" : d.getName() + " (" + d.getSpecialty() + ")";
+                return d == null ? "" : d.getDoctorName() + " (" + d.getSpecialty() + ")";
             }
             @Override public Doctor fromString(String s) { return null; }
         });
@@ -49,7 +49,7 @@ public class PatientController {
             @Override protected void updateItem(Appointment a, boolean empty) {
                 super.updateItem(a, empty);
                 setText(empty || a == null ? null : a.slot().getDate() + " "
-                        + a.slot().getStartTime() + " (doctor " + a.doctorId() + ")");
+                        + a.slot().getTimeSlot() + " (doctor " + a.getDoctorId() + ")");
             }
         });
 
@@ -81,7 +81,7 @@ public class PatientController {
             return;
         }
         try {
-            slotList.getItems().setAll(bookingService.openSlots(doctor.getId(), date));
+            slotList.getItems().setAll(bookingService.getOpenSlots(doctor.getDoctorId(), date));
             messageLabel.setText("");
         } catch (RuntimeException ex) {
             messageLabel.setText(ex.getMessage());
@@ -97,7 +97,7 @@ public class PatientController {
             return;
         }
         try {
-            bookingService.book(patientId, doctor.getId(), slot);
+            bookingService.bookAppointment(patientId, doctor.getDoctorId(), slot);
             messageLabel.setText("Booked " + slot.getDate() + " at " + slot.getStartTime());
             onShowSlots();          // refresh so the slot disappears
         } catch (RuntimeException ex) {
@@ -113,8 +113,8 @@ public class PatientController {
         }
         try {
             List<Appointment> active = new ArrayList<>();
-            for (Appointment a : bookingService.appointmentsFor(patientId)) {
-                if (!a.cancelled()) {
+            for (Appointment a : bookingService.getPatientAppointments(patientId)) {
+                if (!a.getCancelled()) {
                     active.add(a);
                 }
             }
@@ -132,7 +132,7 @@ public class PatientController {
             return;
         }
         try {
-            bookingService.cancel(selected.id());
+            bookingService.cancelAppointment(selected.id());
             messageLabel.setText("Appointment cancelled.");
             onViewAppointments();
         } catch (RuntimeException ex) {
