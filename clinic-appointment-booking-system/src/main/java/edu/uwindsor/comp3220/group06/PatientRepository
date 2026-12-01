@@ -1,0 +1,7 @@
+package edu.uwindsor.comp3220.group06;
+
+interface PatientRepository {
+    Patient insert(String name);
+    List<Patient> findAll();
+    Patient findById(String patientId);
+}
