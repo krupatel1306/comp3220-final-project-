@@ -1,5 +1,7 @@
 package edu.uwindsor.comp3220.group06;
+import java.time.LocalDateTime;
 
-class TimeSlot{
-    
+class TimeSlot {
+    LocalDateTime date;
+    LocalDateTime startTime;
 }
