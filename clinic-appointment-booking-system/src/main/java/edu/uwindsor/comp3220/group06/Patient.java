@@ -27,8 +27,13 @@ public class Patient {
 
 	//Getters
 	public String getName(){ return name; }
+	public LocalDate getDOB(){ return DOB; }
 	public String getHealthCardID(){ return healthCardID; }
+	public String getPhoneNumber(){ return phoneNumber; }
+	public String getAddress(){ return address; }
+	public String getEmail(){ return email; }
 	public List<String> getHealthRecord() { return healthRecord; }
+	
 	
 	@Override
 	public String toString() {
