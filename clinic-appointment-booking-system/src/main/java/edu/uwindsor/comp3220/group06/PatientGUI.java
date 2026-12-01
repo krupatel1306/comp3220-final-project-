@@ -10,7 +10,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.util.StringConverter;
 
-public class PatientController {
+public class PatientGUI {
     private final BookingService bookingService;
     private final DirectoryService directoryService;
 
@@ -21,7 +21,7 @@ public class PatientController {
     private final ListView<Appointment> appointmentList = new ListView<>();
     private final Label messageLabel = new Label();
 
-    public PatientController(BookingService bookingService, DirectoryService directoryService) {
+    public PatientGUI(BookingService bookingService, DirectoryService directoryService) {
         this.bookingService = bookingService;
         this.directoryService = directoryService;
     }
