@@ -1,5 +1,6 @@
 package edu.uwindsor.comp3220.group06;
 import java.time.LocalDateTime;
+import java.time.DayOfWeek;
 
 // interface for making sure time slots are valid
 interface BookingRule {
