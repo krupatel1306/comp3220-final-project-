@@ -10,6 +10,7 @@ interface BookingRule {
 class WeekendRule implements BookingRule {
     @Override
     public void check(TimeSlot slot) {
+        DayOfWeek day = slot.getDate().getDayOfWeek();
         if (day == DayOfWeek.SATURDAY || day == DayOfWeek.SUNDAY) {
             throw new IllegalArgumentException("Invalid: weekend booking");
         }
