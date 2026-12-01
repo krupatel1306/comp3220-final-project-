@@ -1,14 +1,16 @@
 package edu.uwindsor.comp3220.group06;
 class Appointment {
 
-    int id; 
-    int patientId; 
-    int doctorId; 
-    TimeSlot slot; 
-    boolean cancelled;
+    private int id; 
+    private int patientId; 
+    private int doctorId; 
+    private int timeSlot; 
+    private boolean cancelled;
+    private LocalDate appointmentDate;
+    private String appointmentStatus;
 
     //constuctor
-    public Appointment(int id,string healthcardId, int doctorId, int timeSlotId, Localdate appointmentDate, String appointmentStatus){
+    public Appointment(int id,String healthcardId, int doctorId, int timeSlotId, Localdate appointmentDate, String appointmentStatus){
         this.id = id;
         this.healthcardId = healthcardId;
         this.timeSoldId = timeSlotId;
