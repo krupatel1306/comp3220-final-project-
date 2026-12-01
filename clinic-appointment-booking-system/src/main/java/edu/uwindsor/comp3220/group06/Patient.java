@@ -14,14 +14,8 @@ public class Patient {
 	private List<String> healthRecord;
 
 	//constructor
-	public Patient(String name,
-				   LocalDate DOB,
-				   String healthCardID,
-			       String phoneNumber,
-				   String address,
-				   String email,
-				   List<String> healthRecord) {
-		
+	public Patient(String name, LocalDate DOB, String healthCardID, String phoneNumber, String address,
+				   String email, List<String> healthRecord) {
 		this.name = name;
 		this.DOB = DOB;
 		this.healthCardID = healthCardID;
@@ -32,13 +26,8 @@ public class Patient {
 	}
 
 	//Getters
-	public String getName(){
-		return name;
-	}
-	
-	public String getHealthCardID(){
-		return healthCardID;
-	}
+	public String getName(){ return name; }
+	public String getHealthCardID(){ return healthCardID; }
 	
 	@Override
 	public String toString() {
