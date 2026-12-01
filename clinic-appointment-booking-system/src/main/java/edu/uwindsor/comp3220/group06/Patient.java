@@ -1,12 +1,12 @@
 package edu.uwindsor.comp3220.group06;
 
 import java.util.List;
-
+import java.time.LocalDate;
 
 //patient class to store patient information
 public class Patient {
 	private String name;
-	private String DOB;
+	private LocalDate DOB;
 	private String healthCardID;
 	private String phoneNumber;
 	private String address;
@@ -15,7 +15,7 @@ public class Patient {
 
 	//constructor
 	public Patient(String name,
-				   String DOB,
+				   LocalDate DOB,
 				   String healthCardID,
 			       String phoneNumber,
 				   String address,
