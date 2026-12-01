@@ -23,7 +23,7 @@ class PastSlotRule implements BookingRule {
     @Override
     public void check(TimeSlot slot) {
         LocalDateTime start = LocalDateTime.of(slot.date(), slot.start());
-        if (!start.isAfter(LocalDateTime.now9)) {
+        if (!start.isAfter(LocalDateTime.now())) {
             throw new IllegalArgumentException("Invalid: please pick a future date and time");
         }
     }
