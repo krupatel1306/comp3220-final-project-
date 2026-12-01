@@ -28,6 +28,7 @@ public class Patient {
 	//Getters
 	public String getName(){ return name; }
 	public String getHealthCardID(){ return healthCardID; }
+	public List<String> getHealthRecord() { return healthRecord; }
 	
 	@Override
 	public String toString() {
