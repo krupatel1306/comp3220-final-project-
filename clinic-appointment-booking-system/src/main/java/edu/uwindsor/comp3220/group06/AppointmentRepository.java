@@ -1,5 +1,6 @@
 package edu.uwindsor.comp3220.group06;
-import java.util.list;
+import java.util.List;
+import java.time.LocalDate;
 
 interface AppointmentRepository {
     Appointment insert(String healthCardID, TimeSlot slot);
