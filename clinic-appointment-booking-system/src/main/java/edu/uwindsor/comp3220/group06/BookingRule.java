@@ -23,7 +23,7 @@ class WeekendRule implements BookingRule {
 class PastSlotRule implements BookingRule {
     @Override
     public void check(TimeSlot slot) {
-        LocalDateTime start = LocalDateTime.of(slot.date(), slot.start());
+        LocalDateTime start = LocalDateTime.of(slot.getDate(), slot.getStart());
         if (!start.isAfter(LocalDateTime.now())) {
             throw new IllegalArgumentException("Invalid: please pick a future date and time");
         }
