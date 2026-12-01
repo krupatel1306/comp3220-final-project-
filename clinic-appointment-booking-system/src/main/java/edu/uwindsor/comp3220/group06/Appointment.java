@@ -16,6 +16,6 @@ class Appointment {
         this.timeSoldId = timeSlotId;
         this.appointmentDate = appointmentDate;
         this.appointmentStatus = appointmentStatus;
-}
+    }
 }
 
