@@ -6,7 +6,7 @@ import java.util.List;
 
 class BookingService {
     private static final LocalTime FIRST_SLOT = LocalTime.of(8, 0);
-    private static final int SLOTS_PER_DAT = 16;
+    private static final int SLOTS_PER_DAY = 16;
     private AppointmentRespository appointments;
     private List<BookingRule> rules;
 
@@ -38,10 +38,11 @@ class BookingService {
         }
 
         List<TimeSlot> open = new ArrayList<>();
-        LocalTime time = LocalTime.of(8, 0);
+        LocalTime time = FIRST_SLOT; 
 
-        for (int i = 0; i < 16; i++) {
-            TimeSlot slot = new TimeSlot(date, time);   // start of day
+        // get all time slots for the day, keep ones that aren't booked yet
+        for (int i = 0; i < SLOTS_PER_DAY; i++) {
+            TimeSlot slot = new TimeSlot(date, time);   
             if (!full.contains(slot)) { 
                 open.add(slot);
             }
