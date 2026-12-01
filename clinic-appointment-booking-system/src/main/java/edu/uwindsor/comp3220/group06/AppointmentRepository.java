@@ -1,8 +1,9 @@
 package edu.uwindsor.comp3220.group06;
+import java.util.list;
 
 interface AppointmentRepository {
-    public Appointment insert(String healthCardID, TimeSlot slot);
-    public void cancel(int aptID);
-    public List<Appointment> findByDoctorAndDate(int doctorID, LocalDate date);
-    public List<Appointment> findByPatient(String healthCardID);
+    Appointment insert(String healthCardID, TimeSlot slot);
+    void cancel(int aptID);
+    List<Appointment> findByDoctorAndDate(int doctorID, LocalDate date);
+    List<Appointment> findByPatient(String healthCardID);
 }
