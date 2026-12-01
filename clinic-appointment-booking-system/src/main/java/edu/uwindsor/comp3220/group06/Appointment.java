@@ -10,7 +10,7 @@ class Appointment {
     //constuctor
     public Appointment(int id,string healthcardId, int doctorId, int timeSlotId, Localdate appointmentDate, String appointmentStatus){
         this.id = id;
-        this.healthcardId = healthId;
+        this.healthcardId = healthcardId;
         this.timeSoldId = timeSlotId;
         this.appointmentDate = appointmentDate;
         this.appointmentStatus = appointmentStatus;
