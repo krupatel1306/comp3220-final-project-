@@ -2,20 +2,34 @@ package edu.uwindsor.comp3220.group06;
 class Appointment {
 
     private int id; 
-    private int patientId; 
+    private String healthCardId; 
     private int doctorId; 
-    private int timeSlot; 
-    private boolean cancelled;
-    private LocalDate appointmentDate;
-    private String appointmentStatus;
+    private TimeSlot timeSlot; 
+    private boolean isCancelled;
 
-    //constuctor
-    public Appointment(int id,String healthcardId, int doctorId, int timeSlotId, Localdate appointmentDate, String appointmentStatus){
+    // new booking
+    public Appointment(int id, String healthCardId, int doctorId, TimeSlot timeSlot){
         this.id = id;
-        this.healthcardId = healthcardId;
-        this.timeSoldId = timeSlotId;
-        this.appointmentDate = appointmentDate;
-        this.appointmentStatus = appointmentStatus;
+        this.healthCardId = healthCardId;
+        this.doctorId = doctorId;
+        this.timeSlot = timeSlot;
+        this.isCancelled = false;
     }
+
+    // load from database
+    public Appointment(int id, String healthCardId, int doctorId, TimeSlot slot, boolean isCancelled) {
+        this.id = id;
+        this.healthCardId = healthCardId;
+        this.doctorId = doctorId;
+        this.timeSlot = timeSlot;
+        this.isCancelled = isCancelled;
+    }
+
+    // getters (all needed by patient, admin and/or doctors)
+    public int getID() { return id; }
+    public String getHealthCardID() { return healthCardId; }
+    public int getDoctorId() { return doctorId; }
+    public TimeSlot getTimeSlot() { return timeSlot; }
+    public boolean getCancelled() { return isCancelled; }
 }
 
