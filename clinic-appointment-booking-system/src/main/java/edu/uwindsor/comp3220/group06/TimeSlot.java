@@ -1,5 +1,7 @@
 package edu.uwindsor.comp3220.group06;
-import java.time.LocalDateTime;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.util.Objects;
 
 class TimeSlot {
     private LocalDate date;
@@ -7,7 +9,7 @@ class TimeSlot {
     private LocalTime endTime;
 
     // constructor
-    public TimeSlot (LocalDate date, Localtime startTime){
+    public TimeSlot (LocalDate date, LocalTime startTime){
         this.date = date;
         this.startTime = startTime;
         this.endTime = startTime.plusMinutes(30);
@@ -16,4 +18,18 @@ class TimeSlot {
     // getters
     public getDate(){ return date; }
     public getStartTime() { return startTime; }
+
+    // for comparing 2 time slots to avoid double booking
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof TimeSlot other)) return false;
+        return date.equals(other.date) && startTime.equals(other.startTime);
+    }
+
+    // creates num from data + start timel equal slots get same hash code
+    @Override
+    public int hashCode() {
+        return Objects.hash(date, startTime);
+    }
 }
