@@ -1,5 +1,6 @@
 package edu.uwindsor.comp3220.group06;
-class Appointment {
+
+public class Appointment {
 
     private int id; 
     private String healthCardId; 
@@ -17,7 +18,7 @@ class Appointment {
     }
 
     // load from database
-    public Appointment(int id, String healthCardId, int doctorId, TimeSlot slot, boolean isCancelled) {
+    public Appointment(int id, String healthCardId, int doctorId, TimeSlot timeSlot, boolean isCancelled) {
         this.id = id;
         this.healthCardId = healthCardId;
         this.doctorId = doctorId;

@@ -49,7 +49,7 @@ public class PatientGUI {
             @Override protected void updateItem(Appointment a, boolean empty) {
                 super.updateItem(a, empty);
                 setText(empty || a == null ? null : a.slot().getDate() + " "
-                        + a.slot().getTimeSlot() + " (doctor " + a.getDoctorId() + ")");
+                        + a.getTimeSlot().getStartTime() + " (doctor " + a.getDoctorId() + ")");
             }
         });
 
@@ -89,15 +89,15 @@ public class PatientGUI {
     }
 
     public void onBook() {
-        String patientId = healthIdField.getText().trim();
+        String healthCardID = healthIdField.getText().trim();
         Doctor doctor = doctorBox.getValue();
         TimeSlot slot = slotList.getSelectionModel().getSelectedItem();
-        if (patientId.isEmpty() || doctor == null || slot == null) {
+        if (healthCardID.isEmpty() || doctor == null || slot == null) {
             messageLabel.setText("Enter your ID, choose a doctor and pick a slot.");
             return;
         }
         try {
-            bookingService.bookAppointment(patientId, doctor.getDoctorId(), slot);
+            bookingService.bookAppointment(healthCardID, doctor.getDoctorId(), slot);
             messageLabel.setText("Booked " + slot.getDate() + " at " + slot.getStartTime());
             onShowSlots();          // refresh so the slot disappears
         } catch (RuntimeException ex) {
@@ -106,14 +106,14 @@ public class PatientGUI {
     }
 
     public void onViewAppointments() {
-        String patientId = healthIdField.getText().trim();
-        if (patientId.isEmpty()) {
+        String healthCardID = healthIdField.getText().trim();
+        if (healthCardID.isEmpty()) {
             messageLabel.setText("Enter your health record ID first.");
             return;
         }
         try {
             List<Appointment> active = new ArrayList<>();
-            for (Appointment a : bookingService.getPatientAppointments(patientId)) {
+            for (Appointment a : bookingService.getPatientAppointments(healthCardID)) {
                 if (!a.getCancelled()) {
                     active.add(a);
                 }
@@ -132,7 +132,7 @@ public class PatientGUI {
             return;
         }
         try {
-            bookingService.cancelAppointment(selected.id());
+            bookingService.cancelAppointment(selected.getID());
             messageLabel.setText("Appointment cancelled.");
             onViewAppointments();
         } catch (RuntimeException ex) {

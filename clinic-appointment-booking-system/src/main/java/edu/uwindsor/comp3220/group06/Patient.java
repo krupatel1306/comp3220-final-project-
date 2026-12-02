@@ -34,15 +34,14 @@ public class Patient {
 	public String getEmail(){ return email; }
 	public List<String> getHealthRecord() { return healthRecord; }
 	
-	
 	@Override
 	public String toString() {
 		return "Patient Information:"
-				+ "\nName: " + name + 
-				"\nDOB: " + DOB +
-				"\nHealthCardID: " + healthCardID  + 
-				"\nPhone #: " + phoneNumber + 
-				"\nAddress: " + address + "\nEmail: " + email;
+				+ "\nName: " + name; 
+				// "\nDOB: " + DOB +
+				// "\nHealthCardID: " + healthCardID  + 
+				// "\nPhone #: " + phoneNumber + 
+				// "\nAddress: " + address + "\nEmail: " + email;
 	}
 }
 		

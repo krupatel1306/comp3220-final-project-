@@ -1,5 +1,6 @@
 package edu.uwindsor.comp3220.group06;
 
+import java.util.ArrayList;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.List;
@@ -7,11 +8,11 @@ import java.util.List;
 class BookingService {
     private static final LocalTime FIRST_SLOT = LocalTime.of(8, 0);
     private static final int SLOTS_PER_DAY = 16;
-    private AppointmentRespository appointments;
+    private AppointmentRepository appointments;
     private List<BookingRule> rules;
 
     // ctor
-    public BookingService(AppointmentRespository appointments, List<BookingRule> rules) {
+    public BookingService(AppointmentRepository appointments, List<BookingRule> rules) {
         this.appointments = appointments;
         this.rules = List.copyOf(rules);
     }
@@ -31,9 +32,9 @@ class BookingService {
         List<TimeSlot> full = new ArrayList<>(); 
 
         // get all times that are already booked
-        for (Appointment apt : appointments.findByDoctorAndDate(doctorId, date)) {  
+        for (Appointment apt : appointments.findByDoctorAndDate(doctorID, date)) {  
             if (!apt.getCancelled()) {       // add if not cancelled
-                full.add(apt.slot());
+                full.add(apt.getTimeSlot());
             }
         }
 

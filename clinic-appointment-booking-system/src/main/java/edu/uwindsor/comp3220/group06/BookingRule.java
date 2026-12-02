@@ -8,7 +8,7 @@ interface BookingRule {
 }
 
 // class for enforcing weekday bookings
-class WeekendRule implements BookingRule {
+class WeekdayRule implements BookingRule {
     @Override
     public void check(TimeSlot slot) {
         DayOfWeek day = slot.getDate().getDayOfWeek();
@@ -20,10 +20,10 @@ class WeekendRule implements BookingRule {
 
 // class for enforcing future bookings (aka can't book an appointment for date
 //  that already passed)
-class PastSlotRule implements BookingRule {
+class FutureSlotRule implements BookingRule {
     @Override
     public void check(TimeSlot slot) {
-        LocalDateTime start = LocalDateTime.of(slot.getDate(), slot.getStart());
+        LocalDateTime start = LocalDateTime.of(slot.getDate(), slot.getStartTime());
         if (!start.isAfter(LocalDateTime.now())) {
             throw new IllegalArgumentException("Invalid: please pick a future date and time");
         }

@@ -1,8 +1,9 @@
 package edu.uwindsor.comp3220.group06;
+
 import java.util.List;
 
-interface PatientRepository {
-    Patient insert(String name);
+public interface PatientRepository {
+    Patient insert(Patient patient);
     List<Patient> findAll();
-    Patient findById(String patientId);
+    Patient findById(String healthCardID);
 }

@@ -27,7 +27,7 @@ public class DoctorGUI {
 
     // builds the screen; call once and put the result in a Scene
     public VBox createView() {
-        doctorBox.setPromptText("Search for Name");
+        doctorBox.setPromptText("Choose a doctor");
         doctorBox.setConverter(new StringConverter<>() {
             @Override public String toString(Doctor d) {
                 return d == null ? "" : d.getDoctorName() + " (" + d.getSpecialty() + ")";
@@ -70,7 +70,7 @@ public class DoctorGUI {
             messageLabel.setText("Choose a doctor and a date first.");
             return;
         }
-        scheduleList.getItems().setAll(doctorService.dailySchedule(doctor.getId(), date));
+        scheduleList.getItems().setAll(doctorService.dailySchedule(doctor.getDoctorId(), date));
         messageLabel.setText("");
     }
 
@@ -83,7 +83,7 @@ public class DoctorGUI {
         }
         // Monday of the chosen date's week
         LocalDate monday = date.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY));
-        scheduleList.getItems().setAll(doctorService.weeklySchedule(doctor.getId(), monday));
+        scheduleList.getItems().setAll(doctorService.weeklySchedule(doctor.getDoctorId(), monday));
         messageLabel.setText("");
     }
 

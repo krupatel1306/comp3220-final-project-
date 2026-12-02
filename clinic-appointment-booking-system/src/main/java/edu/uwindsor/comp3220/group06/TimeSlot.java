@@ -12,7 +12,6 @@ class TimeSlot {
     public TimeSlot (LocalDate date, LocalTime startTime){
         this.date = date;
         this.startTime = startTime;
-        this.endTime = startTime.plusMinutes(30);
     }
 
     // getters

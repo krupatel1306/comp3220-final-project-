@@ -10,9 +10,6 @@ public class Doctor {
     private int doctorId;
     private String doctorName;
     private String specialty;
-    private List<Patient> patients;
-
-    
 
     // Constructor
     public Doctor(int doctorId, String doctorName, String specialty) {
@@ -21,7 +18,7 @@ public class Doctor {
         this.specialty = specialty;
     }
     
-    // Getters and Setters
+    // Getters
     public int getDoctorId() { return doctorId;}
 
     public String getDoctorName() { return doctorName;}

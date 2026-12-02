@@ -15,11 +15,10 @@ import javafx.stage.Stage;
 
 public class ClinicBookingSystem extends Application {
 
-    // In-memory data store for submitted profiles
-    private final List<Patient> patientDatabase = new ArrayList<>();
-
     @Override
     public void start(Stage stage) {
+
+        Database.createTablesIfMissing();
 
         // storage: swap these for the JDBC versions when they're ready
         PatientRepository patientRepo = new JdbcPatientRepository();
@@ -30,13 +29,8 @@ public class ClinicBookingSystem extends Application {
         BookingService bookingService = new BookingService(appointmentRepo, 
                                         List.of(new WeekdayRule(), new FutureSlotRule()));
         DoctorService doctorService = new DoctorService(appointmentRepo, patientRepo);
-        AdminService adminService = new AdminService(patientRepo, doctorRepo);
+        ReceptionistService receptionistService = new ReceptionistService(patientRepo, doctorRepo);
         DirectoryService directoryService = new DirectoryService(patientRepo, doctorRepo);
-
-        // GUIS
-        PatientGUI patientGUI = new PatientGUI(bookingService, directoryService);
-        DoctorGUI doctorGUI = new DoctorGUI(doctorService, directoryService);
-        AdminGUI adminGUI = new AdminGUI(adminService);
 
         // opening screen
         Label title = new Label("Welcome to Your Clinic Booking Management System");
@@ -45,12 +39,15 @@ public class ClinicBookingSystem extends Application {
         // buttons
         Button patientBtn = new Button("Patient");
         Button doctorBtn = new Button("Doctor");
-        Button adminBtn = new Button("Admin");
+        Button receptionistBtn = new Button("Receptionist");
         
         // action listeners
-        patientBtn.setOnAction(e -> openWindow("Patient", patientGUI.createView(), 450, 650));
-        doctorBtn.setOnAction(e -> openWindow("Doctor", doctorGUI.createView(), 500, 650));
-        adminBtn.setOnAction(e -> openWindow("Admin", adminGUI.createView(), 450, 800));
+        patientBtn.setOnAction(e -> openWindow("Patient",
+                        new PatientGUI(bookingService, directoryService).createView(), 450, 650));
+        doctorBtn.setOnAction(e -> openWindow("Doctor",
+                        new DoctorGUI(doctorService, directoryService).createView(), 500, 650));
+        receptionistBtn.setOnAction(e -> openWindow("Receptionist",
+                        new ReceptionistGUI(receptionistService).createView(), 450, 800));
 
         VBox menu = new VBox(10, title, patientBtn, doctorBtn, adminBtn);
         menu.setAlignment(Pos.CENTER);

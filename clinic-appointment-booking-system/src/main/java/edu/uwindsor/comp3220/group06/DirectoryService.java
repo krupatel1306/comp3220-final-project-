@@ -1,3 +1,5 @@
+package edu.uwindsor.comp3220.group06;
+
 import java.util.ArrayList;
 import java.util.List;
 

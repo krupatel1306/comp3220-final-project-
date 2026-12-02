@@ -35,10 +35,10 @@ public class DoctorService {
     }
  
     // only allowed if this patient has an active appointment with this doctor
-    public Patient patientRecord(int doctorId, String healthRecordID) {
-        for (Appointment a : appointments.findByPatient(healthRecordID)) {
+    public Patient patientRecord(int doctorId, String healthCardID) {
+        for (Appointment a : appointments.findByPatient(healthCardID)) {
             if (a.getDoctorId() == doctorId && !a.getCancelled()) {
-                return patients.findById(healthRecordID);
+                return patients.findById(healthCardID);
             }
         }
         throw new IllegalArgumentException("This patient has no appointment with you.");
